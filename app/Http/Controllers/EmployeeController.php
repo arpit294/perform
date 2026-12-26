@@ -10,11 +10,18 @@ class EmployeeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $employees = Employee::latest()->get();
+        $search = $request->search;
 
-        return view('employee.index', compact('employees'));
+        $employees = Employee::when($search, function ($query) use ($search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('phone', 'like', "%{$search}%")
+                ->orWhere('designation', 'like', "%{$search}%");
+        })->latest()->paginate(10)->withQueryString();
+
+        return view('employee.index', compact('employees', 'search'));
     }
 
     /**

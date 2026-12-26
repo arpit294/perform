@@ -21,6 +21,14 @@
 
     <a href="{{ route('employees.create') }}">Add Employee</a>
 
+    <form action="{{ route('employees.index') }}" method="GET">
+        <input type="text" name="search" value="{{ $search }}" placeholder="Search employees...">
+        <button type="submit">Search</button>
+        @if ($search)
+            <a href="{{ route('employees.index') }}">Clear</a>
+        @endif
+    </form>
+
     <table border="1" cellpadding="10">
         <tr>
             <th>ID</th>
@@ -31,7 +39,7 @@
             <th>Action</th>
         </tr>
 
-        @foreach ($employees as $employee)
+        @forelse ($employees as $employee)
             <tr>
                 <td>{{ $employee->id }}</td>
                 <td>{{ $employee->name }}</td>
@@ -53,8 +61,30 @@
                     </form>
                 </td>
             </tr>
-        @endforeach
+        @empty
+            <tr>
+                <td colspan="6">No employees found.</td>
+            </tr>
+        @endforelse
     </table>
+
+    @if ($employees->hasPages())
+        <p>
+            @if ($employees->onFirstPage())
+                Previous
+            @else
+                <a href="{{ $employees->previousPageUrl() }}">Previous</a>
+            @endif
+
+            | Page {{ $employees->currentPage() }} of {{ $employees->lastPage() }} |
+
+            @if ($employees->hasMorePages())
+                <a href="{{ $employees->nextPageUrl() }}">Next</a>
+            @else
+                Next
+            @endif
+        </p>
+    @endif
 
 </body>
 
