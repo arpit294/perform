@@ -6,7 +6,13 @@
 </head>
 
 <body>
+    <h1>Welcome {{ auth()->user()->name }}</h1>
+    <p>You are successfully logged in!</p>
 
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Logout</button>
+    </form>
     <h2>Employee Management</h2>
 
     @if (session('success'))
